@@ -27,6 +27,8 @@
     --mono: 'IBM Plex Mono', monospace;
     --display: 'Space Grotesk', sans-serif;
     --body: 'Inter', sans-serif;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html{scroll-behavior:smooth;}
@@ -299,6 +301,38 @@
   visibility: visible;
   opacity: 1;
 }
+
+/*Cusrsor spotlight effect*/
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+
+    background:
+
+        /* Bright core */
+        radial-gradient(
+            10px circle at var(--mouse-x) var(--mouse-y),
+            rgba(255,255,255,.35) 0%,
+            rgba(255,255,255,.12) 55%,
+            transparent 100%
+        ),
+
+        /* Large soft glow */
+        radial-gradient(
+            200px circle at var(--mouse-x) var(--mouse-y),
+            rgba(255,255,255,.12) 0%,
+            rgba(255,255,255,.07) 25%,
+            rgba(255,255,255,.03) 45%,
+            transparent 80%
+        );
+
+    filter: blur(50px);
+}
+
 </style>
 </head>
 <body>
@@ -322,17 +356,17 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="hero-eyebrow"><span class="dot-live"></span> open to remote generative-ai roles</div>
-        <h1>I build production-ready <span class="accent-word">RAG systems,LLM agents,<br>and AI backends.</span></h1>
+        <div class="hero-eyebrow"><span class="dot-live"></span> open to GenAI Engineer roles — remote / hybrid / relocation</div>
+        <h1>I build production-ready <span class="accent-word">RAG systems,LLM agents<br> and AI backends.</span></h1>
         <p class="hero-sub">Mohd Zaid — Generative AI Engineer shipping production RAG pipelines, LLM agents, and backend services with FastAPI, LangChain &amp; LangGraph. One live client platform. Several agentic systems.</p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">→ View Shipped Projects</a>
-          <button class="btn btn-ghost" onclick="openChat()">💬 Ask my ai</button>
+          <button class="btn btn-ghost" onclick="openChat()">💬 Ask My Ai</button>
           <a href="Mohd Zaid Resume.pdf" class="btn btn-ghost">get resume</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><b>   7+</b><span>end-to-end AI systems</span></div>
           <div class="stat"><b>1</b><span>live client platform</span></div>
+          <div class="stat"><b>4+</b><span>end-to-end AI systems</span></div>
           <div class="stat"><b>RAG · Agents</b><span>core specialty</span></div>
         </div>
       </div>
@@ -347,7 +381,7 @@
           <div class="trace-node" id="n1" style="top:6px; left:6px;"><b>Query</b><br>"who is zaid?"</div>
           <div class="trace-node" id="n2" style="top:6px; right:6px;"><b>Router</b><br>intent: profile</div>
           <div class="trace-node" id="n4" style="top:96px; left:6px;"><b>Retriever</b><br>FAISS·resume.md</div>
-          <div class="trace-node" id="n3" style="top:96px; right:6px;"><b>LLM</b><br>Claude Sonnet/GPT/Gemini</div>
+          <div class="trace-node" id="n3" style="top:96px; right:6px;"><b>LLM</b><br>OpenAi/GPT/Gemini</div>
           <div class="trace-node" id="n5" style="bottom:6px; left:50%; transform:translateX(-50%);"><b>Response</b><br>grounded answer</div>
         </div>
         <div class="trace-log" id="traceLog">&gt; initializing pipeline…</div>
@@ -584,7 +618,7 @@
         </div>
       </div>
 
-
+<!--
       <div class="proj-card reveal">
         <div class="proj-index">06</div>
         <div>
@@ -635,14 +669,14 @@
             <span class="tag">Machine Learning</span>
           </div>
         </div>
-
+      
         <div class="proj-links">
           <a href="https://github.com/mohdzaid72/car-price-predictor" title="GitHub repository">
             ↗ code
           </a>
         </div>
       </div>
-
+-->
     </div>
   </div>
 </section>
@@ -696,7 +730,7 @@
     <div class="eyebrow">&gt; connect --with=zaid</div>
     <div class="contact-grid">
       <div class="reveal">
-        <h2 class="section-title">Let's build something</h2>
+        <h2 class="section-title">Let's build something — from idea to production-ready AI system.</h2>
         <p class="hero-sub">Open to Generative AI Engineer,
         LLM Engineer,
         AI Backend Engineer,
@@ -708,8 +742,8 @@
         <div class="contact-item"><span class="k">EMAIL</span><a href="mailto:mohdzaidonly@gmail.com">mohdzaidonly@gmail.com</a></div>
         <div class="contact-item"><span class="k">PHONE</span><span class="v">+91 7078119980</span></div>
         <div class="contact-item"><span class="k">LOCATION</span><span class="v">Bazpur, Uttarakhand, India</span></div>
-        <div class="contact-item"><span class="k">GITHUB</span><a href="https://github.com/mohdzaid72" title="Add your GitHub URL">GitHub</a></div>
-        <div class="contact-item"><span class="k">LINKEDIN</span><a href="https://www.linkedin.com/in/mohd-zaid-5b6452233" title="Add your LinkedIn URL">Linkedin</a></div>
+        <div class="contact-item"><span class="k">GITHUB</span><a href="https://github.com/mohdzaid72" title="GitHub Link">github.com/mohdzaid72</a></div>
+        <div class="contact-item"><span class="k">LINKEDIN</span><a href="https://www.linkedin.com/in/mohd-zaid-5b6452233" title="Linkedin Link">linkedin.com/in/mohd-zaid-5b6452233</a></div>
       </div>
     </div>
   </div>
@@ -874,21 +908,6 @@ function askSuggested(el){
   sendMsg();
 }
 
-const RESUME_CONTEXT = `You are an AI agent representing Mohd Zaid, a Generative AI Engineer, speaking to a recruiter or hiring manager visiting his portfolio.
-Answer questions about him in first person plural is wrong — speak ABOUT him in third person, warmly and confidently, concisely (2-4 sentences per answer), like a knowledgeable colleague. Use only the facts below, and if something isn't covered, say you don't have that detail and suggest they ask Zaid directly via email.
-
-FACTS ABOUT ZAID:
-- Role target: Generative AI Engineer, LLM Engineer, AI Agent Developer, Backend AI Engineer (FastAPI), Python Developer. Also interested in Data Science, MLOps, Agentic AI, RAG Systems.
-- Based in Bazpur, Uttarakhand, India. Prefers remote work.
-- B.Tech Computer Science, Roorkee Institute of Technology (UTU), 2021-2025.
-- Certification: Generative AI with Large Language Models, DeepLearning.AI, Dec 2025.
-- Core stack: Python, SQL, FastAPI, Flask, LangChain, LangGraph, Hugging Face Transformers, RAG, FAISS, ChromaDB, Pinecone, MySQL, MongoDB, Docker, Git, Streamlit.
-- Flagship project: PathLab Management System — a live, paid client project. A pathology lab management platform built solo: admin dashboard for test panels/pricing/offers/enquiries, secure session-based auth with email password recovery, MySQL + SQLAlchemy relational schema, secure image uploads, and an AI chatbot (LangChain + Hugging Face) answering lab queries. He handled requirements, architecture, dev, testing, deployment and client handover independently.
-- Other projects: (1) Legal Document Q&A - a multi-agent RAG system using LangGraph, FAISS and FastAPI for legal document question answering. (2) A streaming conversational AI chatbot with token-by-token streaming and multi-turn memory, built with LangGraph, Hugging Face and Streamlit. (3) TalentLens - an NLP-based resume parsing and career recommendation platform with MySQL and Streamlit.
-- Currently building an AI-powered retail/inventory analytics copilot: natural language queries over business data using tool calling, MCP-exposed tools, LangSmith tracing, and FastAPI.
-- Working as a freelance AI & ML Engineer since Aug 2025, has been freelancing since then, handling full project lifecycles for clients.
-- Contact: mohdzaidonly@gmail.com, +91 7078119980.
-Keep answers honest and grounded - don't invent metrics, employers, or numbers not listed above.`;
 
 async function sendMsg(){
   const input = document.getElementById('chatInput');
@@ -950,5 +969,52 @@ document.querySelectorAll('.navlinks a').forEach(a=>{
   a.addEventListener('click', ()=>{ /* smooth scroll handled by CSS */ });
 });
 </script>
+
+<script>
+/* ==========================================================
+   Cursor Spotlight
+   ========================================================== */
+
+let mouseX = window.innerWidth / 2;
+let mouseY = window.innerHeight / 2;
+
+let currentX = mouseX;
+let currentY = mouseY;
+
+// Mouse position
+document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+// Touch support
+document.addEventListener("touchmove", (e) => {
+    mouseX = e.touches[0].clientX;
+    mouseY = e.touches[0].clientY;
+});
+
+// Smooth animation
+function animateSpotlight() {
+
+    // Smooth interpolation
+    currentX += (mouseX - currentX) * 0.18;
+    currentY += (mouseY - currentY) * 0.18;
+
+    document.documentElement.style.setProperty(
+        "--mouse-x",
+        currentX + "px"
+    );
+
+    document.documentElement.style.setProperty(
+        "--mouse-y",
+        currentY + "px"
+    );
+
+    requestAnimationFrame(animateSpotlight);
+}
+
+animateSpotlight();
+</script>
+
 </body>
 </html>
