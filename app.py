@@ -3,10 +3,11 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from pydantic import BaseModel
 from fastapi.concurrency import run_in_threadpool
+from fastapi.staticfiles import StaticFiles
 
 from llm import ask_llm
 app = FastAPI(title="Mohd Zaid Portfolio")
-
+app.mount("/", StaticFiles(directory=".", html=True), name="static")
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
